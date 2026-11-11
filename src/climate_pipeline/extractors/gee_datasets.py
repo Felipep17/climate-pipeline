@@ -11,7 +11,7 @@ live catalog on 2026-11-08, see ``climate-pipeline availability``):
 =============  ===============================================================
 ``daily``      the image(s) of day ``d`` (averaged when two satellites overpass)
 ``subdaily``   images in ``[d, d+1)`` (shifted by the ``utc_offset_hours`` option),
-               averaged; the day stays *missing* until ``min_images`` exist, so an
+               averaged; the day stays *missing* until ``required_images(d)`` exist, so an
                incomplete last day is never written as if it were complete
 =============  ===============================================================
 
@@ -117,6 +117,9 @@ class GeeDataset:
     variables: tuple[DatasetVariable, ...]
     #: Images required for a complete day (sub-daily products).
     min_images: int = 1
+    #: Earlier scan schedules: ``(first day of the next schedule, images required before it)``,
+    #: in chronological order. GOES-16 scanned the full disk every 15 min until 2019-04-02.
+    min_images_before: tuple[tuple[date, int], ...] = ()
     native_grid: bool = True
     scale_m: float | None = None
     #: Band whose grid is the dataset grid.
@@ -130,6 +133,13 @@ class GeeDataset:
     #: The product is gap-filled, so an image without any value over the AOI means "not
     #: processed yet" (VNP46A2 publishes empty placeholders for the latest days).
     empty_is_missing: bool = False
+
+    def required_images(self, day: date) -> int:
+        """Images needed for ``day`` to count as complete, under the scan schedule of that day."""
+        for until, required in self.min_images_before:
+            if day < until:
+                return required
+        return self.min_images
 
     def __post_init__(self) -> None:
         if not self.native_grid and self.scale_m is None:
@@ -816,7 +826,9 @@ GOES_EAST = GeeDataset(
     # GOES-16 was GOES-East until 2025-04-07; GOES-19 since then (same 75.2° W slot).
     collections=("NOAA/GOES/16/MCMIPF", "NOAA/GOES/19/MCMIPF"),
     cadence=Cadence.SUBDAILY,
-    min_images=120,  # of 144 full-disk scans per day
+    min_images=120,  # of 144 full-disk scans per day (ABI Mode 6, 10 min)
+    # Mode 3 (15 min, 96 scans per day) until GOES-16 switched to Mode 6 on 2019-04-02: same 5/6.
+    min_images_before=((date(2019, 4, 2), 80),),
     native_grid=False,
     scale_m=2000.0,
     resolution_label="2 km, 10 min",
@@ -1035,9 +1047,10 @@ class GeeCollectionExtractor(BaseExtractor):
             probe["status"] = collection.aggregate_array(dataset.status_property[0]).distinct()
         info = ee.Dictionary(probe).getInfo()
         count = int(info["n"])
-        if count < dataset.min_images:
+        required = dataset.required_images(task.day)
+        if count < required:
             reason = (
-                f"{count} of {dataset.min_images} images in {task.window.label} (day not complete yet)"
+                f"{count} of {required} images in {task.window.label} (day not complete yet)"
                 if count
                 else f"no image in {dataset.collections} for {task.window.label}"
             )

@@ -174,7 +174,7 @@ def _gee_latest(
         return None, extra
     if dataset.cadence is Cadence.SUBDAILY:
         per_day = Counter(moment.date() for moment in times)
-        complete = [day for day, count in per_day.items() if count >= dataset.min_images]
+        complete = [day for day, count in per_day.items() if count >= dataset.required_images(day)]
         latest = max(complete) if complete else None
     else:
         latest = max(times).date()

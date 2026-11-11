@@ -227,6 +227,10 @@ def test_goes_daily_reducers() -> None:
     reducers = {variable.name: variable.reducer for variable in GOES_EAST.variables}
     assert reducers["bt_c13_min"] == "min" and reducers["bt_c13"] == "mean"
     assert GOES_EAST.min_images == 120
+    # ABI Mode 3 (15 min, 96 scans) until 2019-04-02, Mode 6 (10 min, 144 scans) since.
+    assert GOES_EAST.required_images(date(2018, 1, 1)) == 80
+    assert GOES_EAST.required_images(date(2019, 4, 1)) == 80
+    assert GOES_EAST.required_images(date(2019, 4, 2)) == 120
 
 
 # --- OpenStreetMap ---------------------------------------------------------------------------

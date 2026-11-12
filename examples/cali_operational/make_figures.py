@@ -1,12 +1,12 @@
-"""Figures of the operational run on every Gold grid (100 m, 500 m, 1 km, 5 km).
+"""Figures of the operational run on every Gold grid (1 km, 2 km, 5 km).
 
 Writes under ``--output-dir`` (default ``outputs/cali_operational``):
 
 * ``maps/resoluciones_semana.png``     key variables of the latest complete epi week, one column per grid;
 * ``maps/variables_1km.png``           every family of variables of that week on the finest grid;
 * ``maps/estaticas_resoluciones.png``  terrain and urban covariates, one column per grid;
-* ``animations/semanal_resoluciones.gif`` the key variables of every complete week of the run
-  (colour scales fixed over all weeks), one column per grid.
+* ``animations/semanal_resoluciones.gif`` the key variables of the last ``--gif-weeks`` complete
+  weeks (default 52; colour scales fixed over all weeks), one column per grid.
 
 Colour scales are one hue per family and are shared across grids (and weeks in the GIF), so
 resolutions are directly comparable. Cells are drawn from ``cell_id`` on each grid's
@@ -249,7 +249,7 @@ class Figures:
             self.colorbar(fig, image, axes[row, :].tolist(), field)
         fig.suptitle(
             f"Cali · semana epidemiológica {year}-W{week:02d} ({self.week_dates(year, week)}) "
-            "en 100 m, 500 m, 1 km y 5 km",
+            "en 1 km, 2 km y 5 km",
             x=0.02,
             ha="left",
             fontsize=12,
@@ -295,7 +295,7 @@ class Figures:
             axes[row, 0].set_ylabel(field.label, fontsize=9, color=INK)
             self.colorbar(fig, image, axes[row, :].tolist(), field)
         fig.suptitle(
-            "Cali · covariables estáticas en las cuatro resoluciones",
+            "Cali · covariables estáticas en las tres resoluciones",
             x=0.02,
             ha="left",
             fontsize=12,
@@ -303,9 +303,9 @@ class Figures:
         )
         self.save(fig, "maps/estaticas_resoluciones.png")
 
-    def weekly_gif(self) -> None:
+    def weekly_gif(self, last_weeks: int = 52) -> None:
         frames = []
-        for year, week in self.complete_weeks():
+        for year, week in self.complete_weeks()[-last_weeks:]:
             path = self.resolutions_week(
                 year, week, f"animations/_frames/{year}-W{week:02d}.png", shared_scale=True, dpi=80
             )
@@ -324,13 +324,14 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, default=Path("data"))
     parser.add_argument("--output-dir", type=Path, default=Path("outputs/cali_operational"))
     parser.add_argument("--week", help="Epidemiological week as YYYY-Www (default: latest complete one)")
+    parser.add_argument("--gif-weeks", type=int, default=52, help="Complete weeks in the GIF (latest ones)")
     args = parser.parse_args()
     figures = Figures(args.data_root, args.output_dir)
     year, week = figures.week(args.week)
     figures.resolutions_week(year, week)
     figures.variables_grid(GRIDS[0], year, week)
     figures.statics()
-    figures.weekly_gif()
+    figures.weekly_gif(args.gif_weeks)
 
 
 if __name__ == "__main__":

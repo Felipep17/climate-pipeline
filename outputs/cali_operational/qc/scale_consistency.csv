@@ -1,0 +1,9 @@
+fine,grid,date,column,cells,mean_abs_diff,correlation
+1km,2km,2015-01-01,imerg_precip,50,0.0054,0.9676
+1km,2km,2015-01-01,agera5_temp_max,50,0.0384,0.9975
+1km,2km,2015-01-01,goes_cold_cloud_frac_235,0,,
+1km,2km,2015-01-01,modis_cloud_frac,35,0.0171,0.9879
+1km,5km,2015-01-01,imerg_precip,13,0.0215,0.9504
+1km,5km,2015-01-01,agera5_temp_max,13,0.1307,0.9835
+1km,5km,2015-01-01,goes_cold_cloud_frac_235,0,,
+1km,5km,2015-01-01,modis_cloud_frac,10,0.0301,0.9937

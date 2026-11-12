@@ -227,12 +227,12 @@ def main() -> None:
     figures = [
         (
             "maps/resoluciones_semana.png",
-            "Variables clave de la última semana completa en 100 m, 500 m, 1 km y 5 km",
+            "Variables clave de la última semana completa en 1 km, 2 km y 5 km",
         ),
-        ("maps/estaticas_resoluciones.png", "Terreno y forma urbana en las cuatro resoluciones"),
+        ("maps/estaticas_resoluciones.png", "Terreno y forma urbana en las tres resoluciones"),
         (
             "animations/semanal_resoluciones.gif",
-            "Precipitación IMERG y Tmáx AgERA5 semana a semana, cuatro resoluciones",
+            "Precipitación IMERG y Tmáx AgERA5, últimas 52 semanas, tres resoluciones",
         ),
         ("maps/variables_1km.png", "Una variable por familia en la última semana completa, 1 km"),
     ]

@@ -1,22 +1,26 @@
 # Handoff — climate-pipeline (Dengue.IA Cali)
 
-_Actualizado: 2026-11-11 · rama `feature/sin-landsat-sentinel1` (sobre `main`: PR #4 backend Postgres ·
-PR #5 optimización · PR #6 licencia y procedencia · PR #7 handoff)_
+_Actualizado: 2026-11-12 · PR #8 (`feature/sin-landsat-sentinel1`) sobre `main` (PR #4 backend Postgres ·
+PR #5 optimización · PR #6 licencia y procedencia · PR #7 handoff). Los PR van a
+`Felipep17/climate-pipeline` (remoto `felipe`), no a `origin`._
 
-## Cambios del 2026-11-11
+## Cambios del 2026-11-11/12
 
 * **Ejercicio nuevo: 2015-01-01 → hoy, grillas 1 km, 2 km y 5 km** (se retiraron 100 m y 500 m).
   `nested: false`: 2 km no cabe un número entero de veces en 5 km, así que cada grilla sale de Silver.
-* **Se borró la corrida anterior** (2026, cuatro grillas): el lago `data/` (Bronze, Silver, Gold,
-  catálogo y el snapshot `2026-11-09`) y el esquema `climate` de la base local, recreado vacío.
+* **Se borró la corrida anterior** (2026, cuatro grillas): lago, snapshot `2026-11-09` y el esquema
+  `climate` de la base local.
 * **Landsat y Sentinel-1 retirados del repositorio** (código, configuración, pruebas y documentación):
   sobre Cali dan muy pocos días con dato (Landsat ~40 días/año por la revisita de 8 días y las nubes;
   Sentinel-1 ~80 días/año y solo 3 en 2015). Quedan **8 fuentes y 69 variables diarias**. Se conserva
   la covariable estática `urban_landsat_lst_median` (compuesto anual de Earth Engine, cobertura completa).
-* **Back-fill en curso** año por año (`run --start-date AAAA-01-01 --end-date AAAA-12-31`, de 2015 a
-  2026) para no agotar la cuota de Earth Engine y poder retomarlo. El cuello de botella es la cola del
-  CDS para AgERA5 (hubo ~50 min sin respuesta el 2026-11-11). Al terminar: `build-static`, `coverage`,
-  figuras, `db import-lake` y snapshot.
+* **GOES antes de abril de 2019:** GOES-16 escaneaba el disco cada 15 min (modo 3, 96 escaneos/día)
+  hasta el 2019-04-02; la regla de "día completo" exigía 120 y descartaba 2017-2019. Ahora
+  `GeeDataset.min_images_before` pide 80 de 96 antes de esa fecha (el mismo 5/6). 2018 pasó de 4 a 362 días.
+* **GIF semanal** limitado a las últimas 52 semanas (`make_figures.py --gif-weeks`): con 12 años pesaba 80 MB.
+* **Back-fill** año por año (`run --start-date AAAA-01-01 --end-date AAAA-12-31`): ~30 min por año, más
+  cuando la cola del CDS (AgERA5) se atasca (~50 min sin respuesta el 2026-11-11). Overpass (OSM) también
+  falló una vez en `build-static`: se reintenta.
 
 ## Objetivo
 
@@ -29,45 +33,44 @@ bajar solo eso y dejar Gold al día. El front lo construye Andrés; el backend e
 
 | Pieza | Estado |
 |---|---|
-| Ejercicio único (`examples/cali_operational`: 2015-01-01 → hoy, 8 fuentes, 1 km / 2 km / 5 km, estáticas 2026) | ⏳ back-fill en curso; lago en `data/` |
+| Ejercicio único (`examples/cali_operational`: 2015-01-01 → hoy, 8 fuentes, 1 km / 2 km / 5 km, estáticas 2026) | ✅ corrido el 2026-11-11/12; lago en `data/` |
 | Backend PostgreSQL (migraciones 0001–0003, Gold particionado por grilla, `ingest_manifest`, PostGIS, vistas de frescura y estado de producto) | ✅ con pruebas de integración |
 | `sync`, `coverage`, `snapshot`, `db init/status/import-lake` | ✅ |
 | Configuración declarativa (`run:` en el YAML) | ✅ todos los comandos la leen |
 | Optimización: fuentes en paralelo, Silver leído una vez para todas las grillas, `rasterio.warp` directo, COPY vía Arrow | ✅ Gold ~2× más rápido; la descarga dura lo de la fuente más lenta |
 | Licencia (MIT), `CITATION.cff`, `ATTRIBUTION.md` | ✅ **falta que Diego confirme la MIT** |
-| Estado provisional en Gold (`product_status*`) y snapshots fechados | ✅ primer snapshot `data/snapshots/2026-11-09/` |
+| Estado provisional en Gold (`product_status*`) y snapshots fechados | ✅ snapshot vigente `data/snapshots/2026-11-12/` (+ `.zip`, 340 MB) |
 | CI (`ci.yml`: lint, pruebas con PostGIS, imagen a GHCR) y cron (`db-sync.yml`) | ⚠️ escritos pero **sin correr**: GitHub Actions está desactivado en el repo |
-| Base local (`docker compose up -d db`, puerto 5433) | ⏳ vacía (esquema recreado el 2026-11-11); se carga con `db import-lake` al cerrar el back-fill |
-| Calidad | ruff limpio, `uv.lock` al día, **179 pruebas** (79.6 % de cobertura) incluidas las de PostGIS; imagen Docker construida y probada |
+| Base local (`docker compose up -d db`, puerto 5433) | ✅ cargada con 2015-01-01 → 2026-11-11, 3 grillas (482 MB) |
+| Calidad | ruff limpio, `uv.lock` al día, **179 pruebas** incluidas las de PostGIS; imagen Docker construida y probada |
 
-## Resultados de la corrida anterior (2026-11-08/09, ya borrada; referencia de tiempos y latencias)
+## Resultados del ejercicio (corrida del 2026-11-11/12)
 
-Cali, **2026-01-01 → 2026-11-08**, 10 fuentes, 73 variables diarias + 24 estáticas. Lago en `data/`
-(Bronze 839 MB, Silver 220 MB, Gold 1.1 GB) y lo mismo en PostgreSQL local.
+Cali, **2015-01-01 → 2026-11-11** (4 333 días), 8 fuentes, 69 variables diarias + 24 estáticas.
+Lago en `data/` (Bronze 5.9 GB, Silver 1.4 GB, Gold 978 MB) y Gold en PostgreSQL local (482 MB).
 
-| Grilla | Celdas del AOI | Filas diarias | Filas semanales | Estáticas |
+| Grilla | Celdas del AOI | Filas diarias | Filas semanales | Gold Parquet |
 |---|---|---|---|---|
-| 100 m | 12 535 | 3 910 920 | 576 610 | 12 535 |
-| 500 m | 570 | 177 840 | 26 220 | 570 |
-| 1 km | 160 | 49 920 | 7 360 | 160 |
-| 5 km | 13 | 4 056 | 598 | 13 |
+| 1 km | 160 | 693 280 | 99 200 | 417 MB |
+| 2 km | 50 | 216 650 | 31 000 | 301 MB |
+| 5 km | 13 | 56 329 | 8 060 | 261 MB |
 
-* **Cobertura** (igual en las 4 grillas): **0 huecos, ninguna fuente atrasada**. Los días sin dato son días
-  que el proveedor no publicó (Landsat 269, Sentinel-1 229, VIIRS 29, GOES 10) o sin píxel válido por nubes
-  (índices GEE 171, MODIS 6).
-* **Disponibilidad** (`availability`): todas las fuentes completas hasta **2026-10-30** (semana
-  epidemiológica **2026-W42**). GOES va a 1 día; IMERG, GEE y Sentinel-1 a 3; MODIS y SMAP a 4; AgERA5,
-  ERA5-Land y Landsat a 8; VIIRS a 10.
-* **Estado de producto:** IMERG tiene 307 días `prelim` y 0 `final` en 2026 (Late Run); todas las demás
-  fuentes son finales.
-* **Tiempos medidos** (antes de paralelizar fuentes): descarga de lo que faltaba ~37 min; Gold de 245 días
-  en 4 grillas ~7 min; estáticas 4 min; `db import-lake` del año completo 3 min 40 s; `snapshot` 4 s.
-* **Plan desde la base:** solo pide días recientes que aún pueden aparecer. 2 300 `missing` viejos (días
-  sin pasada) ya no se re-consultan.
-* **Esquema completo:** cada partición diaria y semanal trae las 73 variables, con NA donde la fuente no
-  publicó.
-* **`cell_id`** = `fila × ancho + columna` del rectángulo de la grilla (no es un contador): el primero de
-  100 m es 107. Sirve para reconstruir el ráster exacto y cruzar escalas con `parent_cell_ids`.
+* **Peso de Gold:** casi todo es sobrecarga de un Parquet por día (4 333 archivos por grilla, cada uno con el
+  esquema de 69 columnas). Compactado a un archivo por tabla, Gold entero pesa **177 MB**: conviene
+  particionar por año para S3.
+* **Cobertura** (`coverage`, 1 km): **0 huecos, ninguna fuente atrasada**. Días sin dato del proveedor:
+  GOES 973 (no existía antes del 2017-07-11; sin imágenes del 1 al 13 de diciembre de 2017 por el traslado
+  a 75.2° O; 0-5 días por año después), VIIRS 105, SMAP 91 (empieza el 2015-03-31), IMERG 4, ERA5-Land 2.
+  Días sin píxel válido por nubes: índices GEE 2 269 (Sentinel-2 empieza en 2017), MODIS 237.
+* **Disponibilidad** (`availability` del 2026-11-11): todas las fuentes completas hasta **2026-11-01**
+  (semana epidemiológica **2026-W43**). GOES va a 1 día; IMERG a 2; GEE, MODIS y SMAP a 3; AgERA5 y
+  ERA5-Land a 8; VIIRS a 10.
+* **Estado de producto:** IMERG tiene 3 925 días `final` y 403 `prelim` (desde el 2025-09-30, Late Run);
+  todas las demás fuentes son finales.
+* **Esquema completo:** cada partición diaria y semanal trae las 69 variables, con NA donde la fuente no
+  publicó (por ejemplo GOES antes de 2017).
+* **`cell_id`** = `fila × ancho + columna` del rectángulo de la grilla (no es un contador). Sirve para
+  reconstruir el ráster exacto y cruzar escalas con `parent_cell_ids` (2 km ↔ 5 km se cruzan por 1 km).
 
 ## Cómo operar
 
@@ -82,7 +85,7 @@ uv run climate-pipeline db status
 # Lago local (Parquet), evidencias y snapshot
 GEE_PROJECT=252843856929 bash examples/cali_operational/run_pipeline.sh            # Windows: run_pipeline.ps1
 uv run climate-pipeline db import-lake                     # lago → base, sin volver a descargar
-uv run climate-pipeline snapshot --config examples/cali_operational/pipeline.yaml --tag 2026-11-09 --archive
+uv run climate-pipeline snapshot --config examples/cali_operational/pipeline.yaml --tag 2026-11-12 --archive
 
 # Pruebas (sin TEST_DATABASE_URL, las de Postgres se omiten)
 TEST_DATABASE_URL=postgresql://climate:climate@localhost:5433/climate uv run pytest
@@ -120,13 +123,13 @@ configuración, filas y SHA-256) y filtrar o ponderar los días `prelim` con `go
    Colombia, con preliminar a ~7 días y final a ~7 semanas: mejor referencia para entrenar y hacer
    downscaling de lluvia. Se activa con `sources.chirps.variables: [precipitation_flux]` y `chirps` en
    `run.sources`. Bajar 2026 desde CHC con 2 peticiones a la vez (responde 403 a clientes agresivos).
-3. **Despliegue en AWS** (acordado, no iniciado): solo **Gold en Parquet**, grillas **1 km y 5 km**;
+3. **Despliegue en AWS** (acordado, no iniciado): solo **Gold en Parquet**, grillas **1 km, 2 km y 5 km**;
    Bronze y Silver viven solo en el runner.
 
    | Componente | Servicio | US$/mes (aprox.; verificar en AWS Pricing Calculator) |
    |---|---|---|
    | Runner diario (`sync`, ~15 min) | EventBridge Scheduler + ECS Fargate (2 vCPU, 4 GB) + ECR | ~0.8 |
-   | Gold Parquet + catálogo (~0.7 GB a 10 años) | S3 | ~0.05 |
+   | Gold Parquet + catálogo (~1 GB hoy con un archivo por día; ~0.2 GB particionado por año) | S3 | ~0.02–0.05 |
    | Descargas | CloudFront (1 TB/mes gratis) | ~0 |
    | API (opcional) | API Gateway HTTP + Lambda (DuckDB sobre S3) | 0–2 con uso de proyecto |
    | Secretos, logs y alertas | SSM Parameter Store, CloudWatch, SNS | ~0.3 |
@@ -142,8 +145,9 @@ configuración, filas y SHA-256) y filtrar o ponderar los días `prelim` con `go
    4. Terraform (S3, ECR, Fargate, Scheduler, IAM mínimo, Parameter Store, alarma con SNS) y CI con OIDC.
    5. API Lambda: `/variables`, `/catalog`, `/coverage`, `/series`, `/map`, `/download` y `/features`
       (rezagos de 1 a N semanas).
-   6. ~~Back-fill de 10 años~~: en curso desde 2015 (antes de 2017-2018 GOES y Sentinel-2 quedan en NA;
-      SMAP empieza el 2015-03-31).
+   6. ✅ Back-fill hecho: 2015-01-01 → hoy (GOES desde 2017-07-11, Sentinel-2 desde 2017, SMAP desde
+      2015-03-31; antes quedan NA).
+   7. Compactar Gold Parquet por año (hoy un archivo por día: 978 MB → 177 MB compactado).
 4. **Mejoras del repo aún no hechas** (de la revisión del 2026-11-09):
    * Dependabot o Renovate (versiones fijadas exactas), `pre-commit` con ruff y pyright o mypy en el CI.
    * Separar `cli.py` (~830 líneas, 46 % de cobertura) por comando y `gee_datasets.py` (~1 200 líneas)
@@ -160,8 +164,8 @@ configuración, filas y SHA-256) y filtrar o ponderar los días `prelim` con `go
 ## Riesgos conocidos
 
 * `postgis/postgis` no tiene imagen arm64: en Apple Silicon corre emulada (más lenta, funciona).
-* Si se sube la grilla de 100 m a una base en la nube, ocupa ~2 GB por año: un plan gratuito de 0.5 GB no
-  alcanza (1 km + 5 km: ~0.4 GB a 10 años).
+* Gold de 1, 2 y 5 km ocupa 482 MB en PostgreSQL para casi 12 años: un plan gratuito de 0.5 GB queda justo;
+  en S3 no es problema.
 * Earth Engine limita cuotas: un back-fill largo se parte por fuentes (`--sources`) o por rangos de años.
 * MSWEP sigue sin credenciales de GloH2O (opcional, no seleccionada).
 

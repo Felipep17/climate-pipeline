@@ -1,0 +1,1066 @@
+{
+  "ok": true,
+  "started_at": "2026-11-12T03:28:04+00:00",
+  "finished_at": "2026-11-12T03:42:59+00:00",
+  "request": {
+    "aoi": "data/auxiliary/shapefiles/cali/cali.shp",
+    "aoi_bounds": [
+      -76.59076,
+      3.33182,
+      -76.46125,
+      3.50189
+    ],
+    "sources": [
+      "imerg",
+      "agera5",
+      "gee",
+      "era5land",
+      "modis",
+      "viirs",
+      "smap",
+      "goes"
+    ],
+    "start_date": "2026-01-01",
+    "end_date": "2026-11-11",
+    "target_grids": [
+      {
+        "name": "1km",
+        "spec": "EPSG:9377@1000"
+      },
+      {
+        "name": "2km",
+        "spec": "EPSG:9377@2000"
+      },
+      {
+        "name": "5km",
+        "spec": "EPSG:9377@5000"
+      }
+    ],
+    "output_format": "parquet",
+    "incremental": false,
+    "nested": false,
+    "force": false,
+    "retry_within_lookback": false,
+    "today": "2026-11-12"
+  },
+  "sources": [
+    {
+      "source": "imerg",
+      "plan": {
+        "source": "imerg",
+        "available_until": "2026-11-10",
+        "final_until": "2025-09-18",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-10",
+        "requests": 314,
+        "days": 314,
+        "reasons": {
+          "not_yet_expected": 1,
+          "new": 314
+        }
+      },
+      "fetched": 310,
+      "final": 0,
+      "prelim": 310,
+      "missing": 4,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 310,
+      "silver_failures": 0,
+      "quality": {
+        "imerg/precip": {
+          "total_values": 9300,
+          "valid_values": 9300,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "agera5",
+      "plan": {
+        "source": "agera5",
+        "available_until": "2026-11-04",
+        "final_until": "2026-11-04",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-04",
+        "requests": 6468,
+        "days": 308,
+        "reasons": {
+          "not_yet_expected": 147,
+          "new": 6468
+        }
+      },
+      "fetched": 6468,
+      "final": 6468,
+      "prelim": 0,
+      "missing": 0,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 308,
+      "silver_failures": 0,
+      "quality": {
+        "agera5/dewpoint_temp_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/precipitation_duration_fraction": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/reference_evapotranspiration": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_06h": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_09h": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_12h": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_15h": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_18h": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_max": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_min": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/solar_radiation_flux": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_day_max_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_day_mean_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_max_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_mean_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_min_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_night_mean_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_night_min_2m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/vapour_pressure": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/vapour_pressure_deficit_tmax": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/wind_speed_10m": {
+          "total_values": 9240,
+          "valid_values": 9240,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "gee",
+      "plan": {
+        "source": "gee",
+        "available_until": "2026-11-08",
+        "final_until": "2026-11-08",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-08",
+        "requests": 3120,
+        "days": 312,
+        "reasons": {
+          "not_yet_expected": 30,
+          "new": 3120
+        }
+      },
+      "fetched": 1698,
+      "final": 1698,
+      "prelim": 0,
+      "missing": 1422,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 312,
+      "silver_failures": 0,
+      "quality": {
+        "gee/evi": {
+          "total_values": 84750,
+          "valid_values": 84746,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 4,
+          "clipped": 0
+        },
+        "gee/mndwi": {
+          "total_values": 65560,
+          "valid_values": 65335,
+          "non_finite": 0,
+          "below_minimum": 225,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/ndvi": {
+          "total_values": 84750,
+          "valid_values": 84476,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 274,
+          "clipped": 0
+        },
+        "gee/ndwi": {
+          "total_values": 65560,
+          "valid_values": 65560,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/s2_bsi": {
+          "total_values": 1366380,
+          "valid_values": 1366380,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/s2_evi": {
+          "total_values": 1366380,
+          "valid_values": 1365935,
+          "non_finite": 0,
+          "below_minimum": 45,
+          "above_maximum": 400,
+          "clipped": 0
+        },
+        "gee/s2_mndwi": {
+          "total_values": 1366444,
+          "valid_values": 1366444,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/s2_ndre": {
+          "total_values": 1366454,
+          "valid_values": 1366454,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/s2_ndvi": {
+          "total_values": 1366433,
+          "valid_values": 1366433,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/s2_ndwi": {
+          "total_values": 1366455,
+          "valid_values": 1366455,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "era5land",
+      "plan": {
+        "source": "era5land",
+        "available_until": "2026-11-05",
+        "final_until": "2026-11-05",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-05",
+        "requests": 4017,
+        "days": 309,
+        "reasons": {
+          "not_yet_expected": 78,
+          "new": 4017
+        }
+      },
+      "fetched": 3991,
+      "final": 3991,
+      "prelim": 0,
+      "missing": 26,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 307,
+      "silver_failures": 0,
+      "quality": {
+        "era5land/albedo": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/evaporation": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/lai_high": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/lai_low": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/net_thermal_radiation": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/runoff": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/sensible_heat_flux": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/skin_temp": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/soil_temp_l1": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/surface_pressure": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/thermal_radiation_down": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/u_wind_10m": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/v_wind_10m": {
+          "total_values": 9210,
+          "valid_values": 9210,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "modis",
+      "plan": {
+        "source": "modis",
+        "available_until": "2026-11-09",
+        "final_until": "2026-11-09",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-09",
+        "requests": 2191,
+        "days": 313,
+        "reasons": {
+          "not_yet_expected": 14,
+          "new": 2191
+        }
+      },
+      "fetched": 2187,
+      "final": 2187,
+      "prelim": 0,
+      "missing": 4,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 313,
+      "silver_failures": 0,
+      "quality": {
+        "modis/aod_055": {
+          "total_values": 31237,
+          "valid_values": 31237,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/cloud_frac": {
+          "total_values": 181948,
+          "valid_values": 181948,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/column_wv": {
+          "total_values": 31239,
+          "valid_values": 31239,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_day_aqua": {
+          "total_values": 25360,
+          "valid_values": 25360,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_day_terra": {
+          "total_values": 22731,
+          "valid_values": 22731,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_night_aqua": {
+          "total_values": 12347,
+          "valid_values": 12347,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_night_terra": {
+          "total_values": 12625,
+          "valid_values": 12625,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "viirs",
+      "plan": {
+        "source": "viirs",
+        "available_until": "2026-11-06",
+        "final_until": "2026-11-06",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-06",
+        "requests": 310,
+        "days": 310,
+        "reasons": {
+          "not_yet_expected": 5,
+          "new": 310
+        }
+      },
+      "fetched": 279,
+      "final": 279,
+      "prelim": 0,
+      "missing": 31,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 279,
+      "silver_failures": 0,
+      "quality": {
+        "viirs/ntl": {
+          "total_values": 609336,
+          "valid_values": 609336,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "smap",
+      "plan": {
+        "source": "smap",
+        "available_until": "2026-11-09",
+        "final_until": "2026-11-09",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-09",
+        "requests": 626,
+        "days": 313,
+        "reasons": {
+          "not_yet_expected": 4,
+          "new": 626
+        }
+      },
+      "fetched": 622,
+      "final": 622,
+      "prelim": 0,
+      "missing": 4,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 311,
+      "silver_failures": 0,
+      "quality": {
+        "smap/sm_rootzone": {
+          "total_values": 9330,
+          "valid_values": 9330,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "smap/sm_surface": {
+          "total_values": 9330,
+          "valid_values": 9330,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "goes",
+      "plan": {
+        "source": "goes",
+        "available_until": "2026-11-11",
+        "final_until": "2026-11-11",
+        "window_start": "2026-01-01",
+        "window_end": "2026-11-11",
+        "requests": 4410,
+        "days": 315,
+        "reasons": {
+          "new": 4410
+        }
+      },
+      "fetched": 4270,
+      "final": 4270,
+      "prelim": 0,
+      "missing": 140,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 305,
+      "silver_failures": 0,
+      "quality": {
+        "goes/bt_c08": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c09": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c10": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c11": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c13": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c13_min": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c14": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/bt_c15": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/btd_c08_c13": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/btd_c11_c14": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/btd_c13_c15": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/cold_cloud_frac_220": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/cold_cloud_frac_235": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "goes/refl_c02_day": {
+          "total_values": 46970,
+          "valid_values": 46970,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    }
+  ],
+  "gold": [
+    {
+      "grid_name": "1km",
+      "grid_fingerprint": "ba6af543d3254bc4",
+      "grid_shape": [
+        20,
+        15
+      ],
+      "cells_in_aoi": 160,
+      "output_format": "parquet",
+      "days_built": 315,
+      "first_day": "2026-01-01",
+      "last_day": "2026-11-11",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2025-W53",
+        "2026-W01",
+        "2026-W02",
+        "2026-W03",
+        "2026-W04",
+        "2026-W05",
+        "2026-W06",
+        "2026-W07",
+        "2026-W08",
+        "2026-W09",
+        "2026-W10",
+        "2026-W11",
+        "2026-W12",
+        "2026-W13",
+        "2026-W14",
+        "2026-W15",
+        "2026-W16",
+        "2026-W17",
+        "2026-W18",
+        "2026-W19",
+        "2026-W20",
+        "2026-W21",
+        "2026-W22",
+        "2026-W23",
+        "2026-W24",
+        "2026-W25",
+        "2026-W26",
+        "2026-W27",
+        "2026-W28",
+        "2026-W29",
+        "2026-W30",
+        "2026-W31",
+        "2026-W32",
+        "2026-W33",
+        "2026-W34",
+        "2026-W35",
+        "2026-W36",
+        "2026-W37",
+        "2026-W38",
+        "2026-W39",
+        "2026-W40",
+        "2026-W41",
+        "2026-W42",
+        "2026-W43",
+        "2026-W44",
+        "2026-W45"
+      ],
+      "daily_rows": 50400,
+      "weekly_rows": 7360,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "goes",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    },
+    {
+      "grid_name": "2km",
+      "grid_fingerprint": "b78b8d355544f94c",
+      "grid_shape": [
+        10,
+        8
+      ],
+      "cells_in_aoi": 50,
+      "output_format": "parquet",
+      "days_built": 315,
+      "first_day": "2026-01-01",
+      "last_day": "2026-11-11",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2025-W53",
+        "2026-W01",
+        "2026-W02",
+        "2026-W03",
+        "2026-W04",
+        "2026-W05",
+        "2026-W06",
+        "2026-W07",
+        "2026-W08",
+        "2026-W09",
+        "2026-W10",
+        "2026-W11",
+        "2026-W12",
+        "2026-W13",
+        "2026-W14",
+        "2026-W15",
+        "2026-W16",
+        "2026-W17",
+        "2026-W18",
+        "2026-W19",
+        "2026-W20",
+        "2026-W21",
+        "2026-W22",
+        "2026-W23",
+        "2026-W24",
+        "2026-W25",
+        "2026-W26",
+        "2026-W27",
+        "2026-W28",
+        "2026-W29",
+        "2026-W30",
+        "2026-W31",
+        "2026-W32",
+        "2026-W33",
+        "2026-W34",
+        "2026-W35",
+        "2026-W36",
+        "2026-W37",
+        "2026-W38",
+        "2026-W39",
+        "2026-W40",
+        "2026-W41",
+        "2026-W42",
+        "2026-W43",
+        "2026-W44",
+        "2026-W45"
+      ],
+      "daily_rows": 15750,
+      "weekly_rows": 2300,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "goes",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    },
+    {
+      "grid_name": "5km",
+      "grid_fingerprint": "4f5094e89be47de2",
+      "grid_shape": [
+        5,
+        4
+      ],
+      "cells_in_aoi": 13,
+      "output_format": "parquet",
+      "days_built": 315,
+      "first_day": "2026-01-01",
+      "last_day": "2026-11-11",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2025-W53",
+        "2026-W01",
+        "2026-W02",
+        "2026-W03",
+        "2026-W04",
+        "2026-W05",
+        "2026-W06",
+        "2026-W07",
+        "2026-W08",
+        "2026-W09",
+        "2026-W10",
+        "2026-W11",
+        "2026-W12",
+        "2026-W13",
+        "2026-W14",
+        "2026-W15",
+        "2026-W16",
+        "2026-W17",
+        "2026-W18",
+        "2026-W19",
+        "2026-W20",
+        "2026-W21",
+        "2026-W22",
+        "2026-W23",
+        "2026-W24",
+        "2026-W25",
+        "2026-W26",
+        "2026-W27",
+        "2026-W28",
+        "2026-W29",
+        "2026-W30",
+        "2026-W31",
+        "2026-W32",
+        "2026-W33",
+        "2026-W34",
+        "2026-W35",
+        "2026-W36",
+        "2026-W37",
+        "2026-W38",
+        "2026-W39",
+        "2026-W40",
+        "2026-W41",
+        "2026-W42",
+        "2026-W43",
+        "2026-W44",
+        "2026-W45"
+      ],
+      "daily_rows": 4095,
+      "weekly_rows": 598,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "goes",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    }
+  ],
+  "gold_errors": {}
+}

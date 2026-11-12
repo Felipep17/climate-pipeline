@@ -1,0 +1,26 @@
+== freshness
+  source last_bronze_date last_silver_date last_final_date  bronze_missing              last_recorded_at
+  agera5       2026-11-04       2026-11-04      2026-11-04               0 2026-11-12 04:53:35.499904+00
+era5land       2026-11-03       2026-11-03      2026-11-03              26 2026-11-12 04:53:35.499904+00
+     gee       2026-11-08       2026-11-08      2026-11-08           22386 2026-11-12 04:53:35.499904+00
+    goes       2026-11-11       2026-11-11      2026-11-11           13622 2026-11-12 04:53:35.499904+00
+   imerg       2026-11-08       2026-11-08      2025-09-29               4 2026-11-12 04:53:35.499904+00
+   modis       2026-11-09       2026-11-09      2026-11-09              78 2026-11-12 04:53:35.499904+00
+    smap       2026-11-07       2026-11-07      2026-11-07             182 2026-11-12 04:53:35.499904+00
+   viirs       2026-11-01       2026-11-01      2026-11-01             105 2026-11-12 04:53:35.499904+00
+== grids
+grid_name       crs  resolution  width  height  cells
+      1km EPSG:9377      1000.0     15      20    160
+      2km EPSG:9377      2000.0      8      10     50
+      5km EPSG:9377      5000.0      4       5     13
+== gold
+       gold_table grid_name   rows      first       last
+       gold_daily       1km 693280 2015-01-01 2026-11-11
+       gold_daily       2km 216650 2015-01-01 2026-11-11
+       gold_daily       5km  56329 2015-01-01 2026-11-11
+   gold_epiweekly       1km  99200 2014-12-28 2026-11-08
+   gold_epiweekly       2km  31000 2014-12-28 2026-11-08
+   gold_epiweekly       5km   8060 2014-12-28 2026-11-08
+static_covariates       1km    160       None       None
+static_covariates       2km     50       None       None
+static_covariates       5km     13       None       None

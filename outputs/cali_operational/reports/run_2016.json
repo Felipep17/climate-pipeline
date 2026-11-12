@@ -1,0 +1,916 @@
+{
+  "ok": true,
+  "started_at": "2026-11-11T22:05:27+00:00",
+  "finished_at": "2026-11-11T22:38:28+00:00",
+  "request": {
+    "aoi": "data/auxiliary/shapefiles/cali/cali.shp",
+    "aoi_bounds": [
+      -76.59076,
+      3.33182,
+      -76.46125,
+      3.50189
+    ],
+    "sources": [
+      "imerg",
+      "agera5",
+      "gee",
+      "era5land",
+      "modis",
+      "viirs",
+      "smap",
+      "goes"
+    ],
+    "start_date": "2016-01-01",
+    "end_date": "2016-12-31",
+    "target_grids": [
+      {
+        "name": "1km",
+        "spec": "EPSG:9377@1000"
+      },
+      {
+        "name": "2km",
+        "spec": "EPSG:9377@2000"
+      },
+      {
+        "name": "5km",
+        "spec": "EPSG:9377@5000"
+      }
+    ],
+    "output_format": "parquet",
+    "incremental": false,
+    "nested": false,
+    "force": false,
+    "retry_within_lookback": false,
+    "today": "2026-11-11"
+  },
+  "sources": [
+    {
+      "source": "imerg",
+      "plan": {
+        "source": "imerg",
+        "available_until": "2026-11-09",
+        "final_until": "2025-09-17",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 366,
+        "days": 366,
+        "reasons": {
+          "new": 366
+        }
+      },
+      "fetched": 366,
+      "final": 366,
+      "prelim": 0,
+      "missing": 0,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "imerg/precip": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "agera5",
+      "plan": {
+        "source": "agera5",
+        "available_until": "2026-11-03",
+        "final_until": "2026-11-03",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 7686,
+        "days": 366,
+        "reasons": {
+          "new": 7686
+        }
+      },
+      "fetched": 7686,
+      "final": 7686,
+      "prelim": 0,
+      "missing": 0,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "agera5/dewpoint_temp_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/precipitation_duration_fraction": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/reference_evapotranspiration": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_06h": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_09h": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_12h": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_15h": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_18h": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_max": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/relative_humidity_2m_min": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/solar_radiation_flux": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_day_max_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_day_mean_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_max_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_mean_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_min_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_night_mean_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/temp_night_min_2m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/vapour_pressure": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/vapour_pressure_deficit_tmax": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "agera5/wind_speed_10m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "gee",
+      "plan": {
+        "source": "gee",
+        "available_until": "2026-11-07",
+        "final_until": "2026-11-07",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 3660,
+        "days": 366,
+        "reasons": {
+          "new": 3660
+        }
+      },
+      "fetched": 1464,
+      "final": 1464,
+      "prelim": 0,
+      "missing": 2196,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "gee/evi": {
+          "total_values": 88657,
+          "valid_values": 88657,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/mndwi": {
+          "total_values": 72567,
+          "valid_values": 72201,
+          "non_finite": 0,
+          "below_minimum": 366,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "gee/ndvi": {
+          "total_values": 88657,
+          "valid_values": 88263,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 394,
+          "clipped": 0
+        },
+        "gee/ndwi": {
+          "total_values": 72567,
+          "valid_values": 72566,
+          "non_finite": 0,
+          "below_minimum": 1,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "era5land",
+      "plan": {
+        "source": "era5land",
+        "available_until": "2026-11-04",
+        "final_until": "2026-11-04",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 4758,
+        "days": 366,
+        "reasons": {
+          "new": 4758
+        }
+      },
+      "fetched": 4758,
+      "final": 4758,
+      "prelim": 0,
+      "missing": 0,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "era5land/albedo": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/evaporation": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/lai_high": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/lai_low": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/net_thermal_radiation": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/runoff": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/sensible_heat_flux": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/skin_temp": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/soil_temp_l1": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/surface_pressure": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/thermal_radiation_down": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/u_wind_10m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "era5land/v_wind_10m": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "modis",
+      "plan": {
+        "source": "modis",
+        "available_until": "2026-11-08",
+        "final_until": "2026-11-08",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 2562,
+        "days": 366,
+        "reasons": {
+          "new": 2562
+        }
+      },
+      "fetched": 2544,
+      "final": 2544,
+      "prelim": 0,
+      "missing": 18,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "modis/aod_055": {
+          "total_values": 27553,
+          "valid_values": 27553,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/cloud_frac": {
+          "total_values": 191360,
+          "valid_values": 191360,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/column_wv": {
+          "total_values": 27583,
+          "valid_values": 27583,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_day_aqua": {
+          "total_values": 34163,
+          "valid_values": 34163,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_day_terra": {
+          "total_values": 30351,
+          "valid_values": 30351,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_night_aqua": {
+          "total_values": 18127,
+          "valid_values": 18127,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "modis/lst_night_terra": {
+          "total_values": 19327,
+          "valid_values": 19327,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "viirs",
+      "plan": {
+        "source": "viirs",
+        "available_until": "2026-11-05",
+        "final_until": "2026-11-05",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 366,
+        "days": 366,
+        "reasons": {
+          "new": 366
+        }
+      },
+      "fetched": 361,
+      "final": 361,
+      "prelim": 0,
+      "missing": 5,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 361,
+      "silver_failures": 0,
+      "quality": {
+        "viirs/ntl": {
+          "total_values": 788424,
+          "valid_values": 788424,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "smap",
+      "plan": {
+        "source": "smap",
+        "available_until": "2026-11-08",
+        "final_until": "2026-11-08",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 732,
+        "days": 366,
+        "reasons": {
+          "new": 732
+        }
+      },
+      "fetched": 732,
+      "final": 732,
+      "prelim": 0,
+      "missing": 0,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 366,
+      "silver_failures": 0,
+      "quality": {
+        "smap/sm_rootzone": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        },
+        "smap/sm_surface": {
+          "total_values": 10980,
+          "valid_values": 10980,
+          "non_finite": 0,
+          "below_minimum": 0,
+          "above_maximum": 0,
+          "clipped": 0
+        }
+      },
+      "error": null,
+      "ok": true
+    },
+    {
+      "source": "goes",
+      "plan": {
+        "source": "goes",
+        "available_until": "2026-11-10",
+        "final_until": "2026-11-10",
+        "window_start": "2016-01-01",
+        "window_end": "2016-12-31",
+        "requests": 5124,
+        "days": 366,
+        "reasons": {
+          "new": 5124
+        }
+      },
+      "fetched": 0,
+      "final": 0,
+      "prelim": 0,
+      "missing": 5124,
+      "failures": 0,
+      "failure_samples": [],
+      "silver_days": 0,
+      "silver_failures": 0,
+      "quality": {},
+      "error": null,
+      "ok": true
+    }
+  ],
+  "gold": [
+    {
+      "grid_name": "1km",
+      "grid_fingerprint": "ba6af543d3254bc4",
+      "grid_shape": [
+        20,
+        15
+      ],
+      "cells_in_aoi": 160,
+      "output_format": "parquet",
+      "days_built": 366,
+      "first_day": "2016-01-01",
+      "last_day": "2016-12-31",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2015-W52",
+        "2016-W01",
+        "2016-W02",
+        "2016-W03",
+        "2016-W04",
+        "2016-W05",
+        "2016-W06",
+        "2016-W07",
+        "2016-W08",
+        "2016-W09",
+        "2016-W10",
+        "2016-W11",
+        "2016-W12",
+        "2016-W13",
+        "2016-W14",
+        "2016-W15",
+        "2016-W16",
+        "2016-W17",
+        "2016-W18",
+        "2016-W19",
+        "2016-W20",
+        "2016-W21",
+        "2016-W22",
+        "2016-W23",
+        "2016-W24",
+        "2016-W25",
+        "2016-W26",
+        "2016-W27",
+        "2016-W28",
+        "2016-W29",
+        "2016-W30",
+        "2016-W31",
+        "2016-W32",
+        "2016-W33",
+        "2016-W34",
+        "2016-W35",
+        "2016-W36",
+        "2016-W37",
+        "2016-W38",
+        "2016-W39",
+        "2016-W40",
+        "2016-W41",
+        "2016-W42",
+        "2016-W43",
+        "2016-W44",
+        "2016-W45",
+        "2016-W46",
+        "2016-W47",
+        "2016-W48",
+        "2016-W49",
+        "2016-W50",
+        "2016-W51",
+        "2016-W52"
+      ],
+      "daily_rows": 58560,
+      "weekly_rows": 8480,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    },
+    {
+      "grid_name": "2km",
+      "grid_fingerprint": "b78b8d355544f94c",
+      "grid_shape": [
+        10,
+        8
+      ],
+      "cells_in_aoi": 50,
+      "output_format": "parquet",
+      "days_built": 366,
+      "first_day": "2016-01-01",
+      "last_day": "2016-12-31",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2015-W52",
+        "2016-W01",
+        "2016-W02",
+        "2016-W03",
+        "2016-W04",
+        "2016-W05",
+        "2016-W06",
+        "2016-W07",
+        "2016-W08",
+        "2016-W09",
+        "2016-W10",
+        "2016-W11",
+        "2016-W12",
+        "2016-W13",
+        "2016-W14",
+        "2016-W15",
+        "2016-W16",
+        "2016-W17",
+        "2016-W18",
+        "2016-W19",
+        "2016-W20",
+        "2016-W21",
+        "2016-W22",
+        "2016-W23",
+        "2016-W24",
+        "2016-W25",
+        "2016-W26",
+        "2016-W27",
+        "2016-W28",
+        "2016-W29",
+        "2016-W30",
+        "2016-W31",
+        "2016-W32",
+        "2016-W33",
+        "2016-W34",
+        "2016-W35",
+        "2016-W36",
+        "2016-W37",
+        "2016-W38",
+        "2016-W39",
+        "2016-W40",
+        "2016-W41",
+        "2016-W42",
+        "2016-W43",
+        "2016-W44",
+        "2016-W45",
+        "2016-W46",
+        "2016-W47",
+        "2016-W48",
+        "2016-W49",
+        "2016-W50",
+        "2016-W51",
+        "2016-W52"
+      ],
+      "daily_rows": 18300,
+      "weekly_rows": 2650,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    },
+    {
+      "grid_name": "5km",
+      "grid_fingerprint": "4f5094e89be47de2",
+      "grid_shape": [
+        5,
+        4
+      ],
+      "cells_in_aoi": 13,
+      "output_format": "parquet",
+      "days_built": 366,
+      "first_day": "2016-01-01",
+      "last_day": "2016-12-31",
+      "days_without_silver": [],
+      "weeks_built": [
+        "2015-W52",
+        "2016-W01",
+        "2016-W02",
+        "2016-W03",
+        "2016-W04",
+        "2016-W05",
+        "2016-W06",
+        "2016-W07",
+        "2016-W08",
+        "2016-W09",
+        "2016-W10",
+        "2016-W11",
+        "2016-W12",
+        "2016-W13",
+        "2016-W14",
+        "2016-W15",
+        "2016-W16",
+        "2016-W17",
+        "2016-W18",
+        "2016-W19",
+        "2016-W20",
+        "2016-W21",
+        "2016-W22",
+        "2016-W23",
+        "2016-W24",
+        "2016-W25",
+        "2016-W26",
+        "2016-W27",
+        "2016-W28",
+        "2016-W29",
+        "2016-W30",
+        "2016-W31",
+        "2016-W32",
+        "2016-W33",
+        "2016-W34",
+        "2016-W35",
+        "2016-W36",
+        "2016-W37",
+        "2016-W38",
+        "2016-W39",
+        "2016-W40",
+        "2016-W41",
+        "2016-W42",
+        "2016-W43",
+        "2016-W44",
+        "2016-W45",
+        "2016-W46",
+        "2016-W47",
+        "2016-W48",
+        "2016-W49",
+        "2016-W50",
+        "2016-W51",
+        "2016-W52"
+      ],
+      "daily_rows": 4758,
+      "weekly_rows": 689,
+      "sources": [
+        "agera5",
+        "era5land",
+        "gee",
+        "imerg",
+        "modis",
+        "smap",
+        "viirs"
+      ],
+      "consistency_violations": {
+        "Tmin <= Tmean": 0,
+        "Tmean <= Tmax": 0,
+        "Tmin <= Tmax": 0,
+        "Tdew <= Tmean": 0
+      }
+    }
+  ],
+  "gold_errors": {}
+}

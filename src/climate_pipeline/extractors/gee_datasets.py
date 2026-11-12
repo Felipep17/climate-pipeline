@@ -1,6 +1,6 @@
 """Daily climate and satellite sources read from Google Earth Engine image collections.
 
-Each source (``era5land``, ``imerg``, ``gsmap``, ``modis``, ``viirs``, ``smap``, ``landsat``)
+Each source (``era5land``, ``imerg``, ``gsmap``, ``modis``, ``viirs``, ``smap``, ``goes``)
 is a list of :class:`GeeDataset`. A dataset declares its collections, its cadence and the
 variables computed from each image. Unit conversion and per-variable quality masks run
 server-side, so Bronze is already in the target units.
@@ -11,7 +11,7 @@ live catalog on 2026-11-08, see ``climate-pipeline availability``):
 =============  ===============================================================
 ``daily``      the image(s) of day ``d`` (averaged when two satellites overpass)
 ``subdaily``   images in ``[d, d+1)`` (shifted by the ``utc_offset_hours`` option),
-               averaged; the day stays *missing* until ``min_images`` exist, so an
+               averaged; the day stays *missing* until ``required_images(d)`` exist, so an
                incomplete last day is never written as if it were complete
 =============  ===============================================================
 
@@ -91,7 +91,6 @@ BRIGHTNESS_TEMPERATURE_DIFFERENCE = QualityBounds(-100.0, 100.0)
 REFLECTANCE = QualityBounds(0.0, 1.5)
 WATER_VAPOUR_COLUMN = QualityBounds(0.0, 10.0)
 AEROSOL_OPTICAL_DEPTH = QualityBounds(0.0, 5.0)
-BACKSCATTER_DB = QualityBounds(-50.0, 30.0)
 
 
 @dataclass(frozen=True)
@@ -118,6 +117,9 @@ class GeeDataset:
     variables: tuple[DatasetVariable, ...]
     #: Images required for a complete day (sub-daily products).
     min_images: int = 1
+    #: Earlier scan schedules: ``(first day of the next schedule, images required before it)``,
+    #: in chronological order. GOES-16 scanned the full disk every 15 min until 2019-04-02.
+    min_images_before: tuple[tuple[date, int], ...] = ()
     native_grid: bool = True
     scale_m: float | None = None
     #: Band whose grid is the dataset grid.
@@ -131,6 +133,13 @@ class GeeDataset:
     #: The product is gap-filled, so an image without any value over the AOI means "not
     #: processed yet" (VNP46A2 publishes empty placeholders for the latest days).
     empty_is_missing: bool = False
+
+    def required_images(self, day: date) -> int:
+        """Images needed for ``day`` to count as complete, under the scan schedule of that day."""
+        for until, required in self.min_images_before:
+            if day < until:
+                return required
+        return self.min_images
 
     def __post_init__(self) -> None:
         if not self.native_grid and self.scale_m is None:
@@ -179,17 +188,6 @@ def kelvin_to_celsius(name: str, scale: float = 1.0) -> Compute:
     return band(name, scale=scale, offset=-273.15)
 
 
-def bits_clear(band_name: str, bits: Sequence[int]) -> Mask:
-    def mask(image: Any) -> Any:
-        result = None
-        for bit in bits:
-            clear = image.select(band_name).bitwiseAnd(1 << bit).eq(0)
-            result = clear if result is None else result.And(clear)
-        return result
-
-    return mask
-
-
 def modis_lst_quality(qc_band: str) -> Mask:
     """MOD11/MYD11 ``QC_Day``/``QC_Night``: keep good quality (bits 0-1 = 0), or "other
     quality" (= 1) with an LST error ≤ 2 K (bits 6-7 ≤ 1)."""
@@ -201,21 +199,6 @@ def modis_lst_quality(qc_band: str) -> Mask:
         return mandatory.eq(0).Or(mandatory.eq(1).And(error.lte(1)))
 
     return mask
-
-
-#: Landsat C2 L2 ``QA_PIXEL``: fill (0), dilated cloud (1), cirrus (2), cloud (3), shadow (4).
-landsat_clear = bits_clear("QA_PIXEL", (0, 1, 2, 3, 4))
-
-
-def landsat_index(first: str, second: str) -> Compute:
-    """(first − second) / (first + second) on Collection-2 surface reflectance."""
-
-    def compute(image: Any) -> Any:
-        a = image.select(first).multiply(0.0000275).add(-0.2)
-        b = image.select(second).multiply(0.0000275).add(-0.2)
-        return a.subtract(b).divide(a.add(b))
-
-    return compute
 
 
 def relative_humidity_from_dewpoint(temperature: str, dewpoint: str) -> Compute:
@@ -357,20 +340,6 @@ def maiac_clear(image: Any) -> Any:
 def viirs_lst_quality(image: Any) -> Any:
     """VNP21 ``QC`` bits 0-1: 0 good, 1 other quality (2 cloud, 3 not produced)."""
     return image.select("QC").bitwiseAnd(0b11).lte(1)
-
-
-def sentinel1_valid(image: Any) -> Any:
-    """Drop near/far-range edges and noise-floor pixels."""
-    angle = image.select("angle")
-    return angle.gt(30.0).And(angle.lt(46.0)).And(image.select("VV").gt(-30.0))
-
-
-def sentinel1_dual_pol(ee: Any, collection: Any) -> Any:
-    return (
-        collection.filter(ee.Filter.eq("instrumentMode", "IW"))
-        .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV"))
-        .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VH"))
-    )
 
 
 def _precip(name: str, compute: Compute, description: str) -> DatasetVariable:
@@ -783,47 +752,6 @@ SMAP_L4 = GeeDataset(
     ),
 )
 
-LANDSAT = GeeDataset(
-    key="landsat_c2_l2",
-    collections=("LANDSAT/LC08/C02/T1_L2", "LANDSAT/LC09/C02/T1_L2"),
-    cadence=Cadence.DAILY,
-    grid_band="SR_B4",
-    resolution_label="30 m (L8+L9, ~8-day revisit)",
-    agency="USGS / NASA",
-    variables=(
-        _var(
-            "lst",
-            band("ST_B10", scale=0.00341802, offset=149.0 - 273.15),
-            "degC",
-            SURFACE_TEMPERATURE,
-            "Landsat 8/9 Collection-2 surface temperature (cloud-masked)",
-            mask=landsat_clear,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-        _var(
-            "ndvi",
-            landsat_index("SR_B5", "SR_B4"),
-            "1",
-            NORMALIZED_INDEX,
-            "Landsat 8/9 NDVI (cloud-masked)",
-            mask=landsat_clear,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-        _var(
-            "ndbi",
-            landsat_index("SR_B6", "SR_B5"),
-            "1",
-            NORMALIZED_INDEX,
-            "Landsat 8/9 NDBI built-up index (SWIR1 - NIR)/(SWIR1 + NIR), cloud-masked",
-            mask=landsat_clear,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-    ),
-)
-
 MODIS_MAIAC = GeeDataset(
     key="mcd19a2",
     collections=("MODIS/061/MCD19A2_GRANULES",),
@@ -898,7 +826,9 @@ GOES_EAST = GeeDataset(
     # GOES-16 was GOES-East until 2025-04-07; GOES-19 since then (same 75.2° W slot).
     collections=("NOAA/GOES/16/MCMIPF", "NOAA/GOES/19/MCMIPF"),
     cadence=Cadence.SUBDAILY,
-    min_images=120,  # of 144 full-disk scans per day
+    min_images=120,  # of 144 full-disk scans per day (ABI Mode 6, 10 min)
+    # Mode 3 (15 min, 96 scans per day) until GOES-16 switched to Mode 6 on 2019-04-02: same 5/6.
+    min_images_before=((date(2019, 4, 2), 80),),
     native_grid=False,
     scale_m=2000.0,
     resolution_label="2 km, 10 min",
@@ -974,49 +904,6 @@ GOES_EAST = GeeDataset(
     ),
 )
 
-SENTINEL1 = GeeDataset(
-    key="s1_grd",
-    collections=("COPERNICUS/S1_GRD",),
-    cadence=Cadence.DAILY,
-    native_grid=False,
-    scale_m=30.0,
-    prefilter=sentinel1_dual_pol,
-    resolution_label="10 m (IW GRD), delivered at 30 m; ~6-day revisit",
-    agency="ESA Copernicus",
-    variables=(
-        _var(
-            "vv_db",
-            band("VV"),
-            "dB",
-            BACKSCATTER_DB,
-            "Sentinel-1 VV backscatter (soil moisture, open water, built-up)",
-            mask=sentinel1_valid,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-        _var(
-            "vh_db",
-            band("VH"),
-            "dB",
-            BACKSCATTER_DB,
-            "Sentinel-1 VH backscatter (vegetation volume)",
-            mask=sentinel1_valid,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-        _var(
-            "vh_vv_db",
-            band_difference("VH", "VV"),
-            "dB",
-            BACKSCATTER_DB,
-            "Sentinel-1 cross-polarisation ratio VH - VV (vegetation vs built-up structure)",
-            mask=sentinel1_valid,
-            resampling=ResamplingMethod.AVERAGE,
-            min_valid_days=1,
-        ),
-    ),
-)
-
 #: source name -> datasets. Gold columns are ``{source}_{variable}``.
 GEE_SOURCES: dict[str, tuple[GeeDataset, ...]] = {
     "era5land": (ERA5_LAND,),
@@ -1025,9 +912,7 @@ GEE_SOURCES: dict[str, tuple[GeeDataset, ...]] = {
     "modis": (MODIS_LST_TERRA, MODIS_LST_AQUA, MODIS_CLOUD, MODIS_MAIAC),
     "viirs": (VIIRS_DAILY, VIIRS_LST_DAY, VIIRS_LST_NIGHT),
     "smap": (SMAP_L4,),
-    "landsat": (LANDSAT,),
     "goes": (GOES_EAST,),
-    "sentinel1": (SENTINEL1,),
 }
 
 
@@ -1162,9 +1047,10 @@ class GeeCollectionExtractor(BaseExtractor):
             probe["status"] = collection.aggregate_array(dataset.status_property[0]).distinct()
         info = ee.Dictionary(probe).getInfo()
         count = int(info["n"])
-        if count < dataset.min_images:
+        required = dataset.required_images(task.day)
+        if count < required:
             reason = (
-                f"{count} of {dataset.min_images} images in {task.window.label} (day not complete yet)"
+                f"{count} of {required} images in {task.window.label} (day not complete yet)"
                 if count
                 else f"no image in {dataset.collections} for {task.window.label}"
             )
